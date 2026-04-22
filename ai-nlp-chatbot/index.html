@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Kalkulator Cerdas dengan AI NLP - Hitung dengan angka atau bahasa alami">
+  <title>Sugeng AI - Kalkulator Cerdas & Asisten AI</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+</head>
+<body>
+
+  <div class="calculator-app">
+
+    <!-- Tab Header -->
+    <header class="tab-header">
+      <button class="tab active" id="tabCalc" onclick="switchTab('calc')">Kalkulator</button>
+      <button class="tab" id="tabAI" onclick="switchTab('ai')">Sugeng AI</button>
+      <button class="tab" id="tabKonverter" onclick="switchTab('konverter')">Konverter</button>
+    </header>
+
+    <!-- ============ CALCULATOR TAB ============ -->
+    <div class="tab-content active" id="contentCalc">
+
+      <!-- History -->
+      <div class="calc-history" id="calcHistory">
+        <div class="history-item">Siap menghitung...</div>
+      </div>
+
+      <!-- Display -->
+      <div class="calc-display">
+        <div class="expression" id="expression"></div>
+        <div class="result" id="result">0</div>
+      </div>
+
+      <!-- Scientific Buttons Row -->
+      <div class="btn-grid scientific">
+        <button class="btn-calc btn-func" onclick="toggleSecond()" id="btn2nd">2nd</button>
+        <button class="btn-calc btn-func" onclick="toggleRad()" id="btnRad">rad</button>
+        <button class="btn-calc btn-func" onclick="sciFunc('sin')">sin</button>
+        <button class="btn-calc btn-func" onclick="sciFunc('cos')">cos</button>
+        <button class="btn-calc btn-func" onclick="sciFunc('tan')">tan</button>
+      </div>
+
+      <div class="btn-grid scientific">
+        <button class="btn-calc btn-func" onclick="sciFunc('pow')">x<sup>y</sup></button>
+        <button class="btn-calc btn-func" onclick="sciFunc('log10')">lg</button>
+        <button class="btn-calc btn-func" onclick="sciFunc('log')">ln</button>
+        <button class="btn-calc btn-func" onclick="inputChar('(')">(</button>
+        <button class="btn-calc btn-func" onclick="inputChar(')')">)</button>
+      </div>
+
+      <!-- Main Buttons -->
+      <div class="btn-grid main">
+        <button class="btn-calc btn-func" onclick="sciFunc('sqrt')">√x</button>
+        <button class="btn-calc btn-orange" onclick="clearAll()">C</button>
+        <button class="btn-calc btn-orange" onclick="backspace()">⌫</button>
+        <button class="btn-calc btn-func" onclick="inputChar('%')">%</button>
+        <button class="btn-calc btn-op" onclick="inputOp('÷')">÷</button>
+      </div>
+
+      <div class="btn-grid main">
+        <button class="btn-calc btn-func" onclick="sciFunc('factorial')">x!</button>
+        <button class="btn-calc btn-num" onclick="inputChar('7')">7</button>
+        <button class="btn-calc btn-num" onclick="inputChar('8')">8</button>
+        <button class="btn-calc btn-num" onclick="inputChar('9')">9</button>
+        <button class="btn-calc btn-op" onclick="inputOp('×')">×</button>
+      </div>
+
+      <div class="btn-grid main">
+        <button class="btn-calc btn-func" onclick="sciFunc('reciprocal')">1/x</button>
+        <button class="btn-calc btn-num" onclick="inputChar('4')">4</button>
+        <button class="btn-calc btn-num" onclick="inputChar('5')">5</button>
+        <button class="btn-calc btn-num" onclick="inputChar('6')">6</button>
+        <button class="btn-calc btn-op" onclick="inputOp('-')">−</button>
+      </div>
+
+      <div class="btn-grid main">
+        <button class="btn-calc btn-func" onclick="inputConst('π')">π</button>
+        <button class="btn-calc btn-num" onclick="inputChar('1')">1</button>
+        <button class="btn-calc btn-num" onclick="inputChar('2')">2</button>
+        <button class="btn-calc btn-num" onclick="inputChar('3')">3</button>
+        <button class="btn-calc btn-op" onclick="inputOp('+')">+</button>
+      </div>
+
+      <div class="btn-grid main">
+        <button class="btn-calc btn-func" onclick="inputConst('e')">e</button>
+        <button class="btn-calc btn-num" onclick="toggleSign()">+/−</button>
+        <button class="btn-calc btn-num" onclick="inputChar('0')">0</button>
+        <button class="btn-calc btn-num" onclick="inputChar(',')"> ,</button>
+        <button class="btn-calc btn-equals" onclick="calculate()">=</button>
+      </div>
+
+      <!-- AI NLP Input Bar -->
+      <div class="ai-input-bar">
+        <div class="ai-badge">🤖 AI</div>
+        <input type="text" id="nlpInput" placeholder="Ketik: 'berapa 25 persen dari 200'" autocomplete="off">
+        <button class="ai-send" onclick="processNLP()">➤</button>
+      </div>
+    </div>
+
+    <!-- ============ AI ASSISTANT TAB ============ -->
+    <div class="tab-content" id="contentAI">
+      <div class="ai-chat-area" id="aiChatArea">
+        <div class="ai-welcome">
+          <div class="ai-welcome-icon">🤖</div>
+          <h2>Halo! Saya Sugeng 👋</h2>
+          <p>AI Assistant cerdas buatan Nuril — tanya apa saja!</p>
+          <div class="ai-examples">
+            <div class="ai-example-section">💬 Percakapan</div>
+            <div class="ai-example" onclick="sendAI('siapa kamu')">🤖 "Siapa kamu?"</div>
+            <div class="ai-example" onclick="sendAI('siapa aku')">👤 "Siapa aku?"</div>
+            <div class="ai-example" onclick="sendAI('kamu bisa apa saja')">✨ "Kamu bisa apa saja?"</div>
+            <div class="ai-example-section">📐 Matematika</div>
+            <div class="ai-example" onclick="sendAI('berapa 15 persen dari 850')">💡 "berapa 15% dari 850"</div>
+            <div class="ai-example" onclick="sendAI('hitung akar dari 144')">💡 "hitung akar dari 144"</div>
+            <div class="ai-example" onclick="sendAI('25 ditambah 30 dikali 2')">💡 "25 + 30 × 2"</div>
+            <div class="ai-example" onclick="sendAI('konversi 5 km ke meter')">💡 "5 km ke meter"</div>
+            <div class="ai-example" onclick="sendAI('faktorial dari 6')">💡 "faktorial dari 6"</div>
+          </div>
+        </div>
+      </div>
+      <div class="ai-input-bottom">
+        <input type="text" id="aiChatInput" placeholder="Tanya Sugeng... contoh: 'siapa kamu' atau '20% dari 500'" autocomplete="off">
+        <button class="ai-send-btn" onclick="sendAIFromInput()">➤</button>
+      </div>
+    </div>
+
+    <!-- ============ KONVERTER TAB ============ -->
+    <div class="tab-content" id="contentKonverter">
+      <div class="converter-panel">
+        <h2 class="conv-title">Unit Converter</h2>
+
+        <div class="conv-category">
+          <select id="convCategory" onchange="updateConvUnits()">
+            <option value="length">📏 Panjang</option>
+            <option value="weight">⚖️ Berat</option>
+            <option value="temperature">🌡️ Suhu</option>
+            <option value="area">📐 Luas</option>
+            <option value="volume">🧪 Volume</option>
+            <option value="time">⏱️ Waktu</option>
+          </select>
+        </div>
+
+        <div class="conv-row">
+          <input type="number" id="convInput" placeholder="0" oninput="convertUnit()">
+          <select id="convFrom" onchange="convertUnit()"></select>
+        </div>
+
+        <div class="conv-arrow">⇅</div>
+
+        <div class="conv-row">
+          <input type="text" id="convOutput" placeholder="0" readonly>
+          <select id="convTo" onchange="convertUnit()"></select>
+        </div>
+
+        <div class="conv-result-text" id="convResultText"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="nlp-engine.js"></script>
+  <script src="calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
